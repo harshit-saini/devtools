@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node api.js && next dev",
+    "dev": "next dev",
     "dev:https": "next dev --experimental-https",
-    "build": "node api.js && next build",
-    "start": "node api.js && next start",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint",
     "test": "vitest run"
   },
