@@ -191,7 +191,7 @@ export default function UrlParserPage() {
             <Link2 size={22} />
           </span>
           <div>
-            <h2 className="toolTitle">URL Parser / Builder</h2>
+            <h1 className="toolTitle">URL Parser / Builder</h1>
             <p className="toolSubtitle">
               Break a URL into parts, edit query parameters live, and rebuild it as you go.
             </p>
@@ -248,7 +248,7 @@ export default function UrlParserPage() {
 
       <div className={styles.grid}>
         <section className={`${styles.card} panel`}>
-          <h3 className={styles.sectionTitle}>Parts</h3>
+          <h2 className={styles.sectionTitle}>Parts</h2>
           {FIELDS.map((field) => (
             <div key={field.part} className={styles.fieldRow}>
               <span className={styles.fieldLabel}>{field.label}</span>
@@ -273,7 +273,7 @@ export default function UrlParserPage() {
         </section>
 
         <section className={`${styles.card} panel`}>
-          <h3 className={styles.sectionTitle}>Query parameters</h3>
+          <h2 className={styles.sectionTitle}>Query parameters</h2>
           <div className={styles.paramsList}>
             {queryPairs.length === 0 && <p className={styles.emptyText}>No query parameters yet.</p>}
             {queryPairs.map(([key, value], index) => (
@@ -311,7 +311,7 @@ export default function UrlParserPage() {
       </div>
 
       <section className={`${styles.card} panel`}>
-        <h3 className={styles.sectionTitle}>Component encode / decode</h3>
+        <h2 className={styles.sectionTitle}>Component encode / decode</h2>
         <div className={styles.encodeGrid}>
           <div className={styles.encodeField}>
             <label className={styles.label} htmlFor="url-encode-input">

@@ -2,30 +2,39 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-function subscribeToLocalStorage(callback: () => void): () => void {
-  window.addEventListener("storage", callback);
-  return () => window.removeEventListener("storage", callback);
+function subscribeNever(): () => void {
+  return () => {};
 }
 
 /**
- * Hydration-safe read of a single localStorage key: renders `defaultValue` on the server and
- * during the client's initial hydration pass (via the getServerSnapshot argument), then swaps to
- * the real persisted value once mounted through useSyncExternalStore's own client resync -
- * instead of a setState call inside a useEffect, which would itself be the same class of
- * hydration-mismatch bug this is meant to avoid.
+ * Builds a snapshot getter that reads storage once and then keeps returning that value. Reading
+ * storage on every render would pick up our own debounced saves, which look like a newly restored
+ * value and overwrite whatever was typed since. It also keeps object results referentially stable,
+ * as useSyncExternalStore requires.
+ */
+export function createReadOnce<T>(read: () => string | null, defaultValue: T, parse: (raw: string) => T): () => T {
+  let cached: { value: T } | null = null;
+  return () => {
+    if (!cached) {
+      const raw = read();
+      cached = { value: raw === null ? defaultValue : parse(raw) };
+    }
+    return cached.value;
+  };
+}
+
+/**
+ * Hydration-safe, one-time read of a single localStorage key: renders `defaultValue` on the server
+ * and during the client's initial hydration pass (via the getServerSnapshot argument), then swaps
+ * to the persisted value once mounted through useSyncExternalStore's own client resync - instead
+ * of a setState call inside a useEffect. `key` must not change between renders.
  */
 export function useStoredSnapshot<T>(key: string, defaultValue: T, parse: (raw: string) => T): T {
-  return useSyncExternalStore(
-    subscribeToLocalStorage,
-    () => {
-      if (typeof window === "undefined") {
-        return defaultValue;
-      }
-      const raw = window.localStorage.getItem(key);
-      return raw === null ? defaultValue : parse(raw);
-    },
-    () => defaultValue,
+  const [getSnapshot] = useState(() =>
+    createReadOnce(() => window.localStorage.getItem(key), defaultValue, parse),
   );
+  const [serverValue] = useState(defaultValue);
+  return useSyncExternalStore(subscribeNever, getSnapshot, () => serverValue);
 }
 
 /**
@@ -118,10 +127,6 @@ export function useDebouncedLocalStorageState<T>(
   }, [key, value, debounceMs]);
 
   return [value, setValue];
-}
-
-function subscribeNever(): () => void {
-  return () => {};
 }
 
 /**

@@ -290,7 +290,7 @@ export default function CodeEditor() {
               <Code2 size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">Code Editor</h2>
+              <h1 className="toolTitle">Code Editor</h1>
               <p className="toolSubtitle">Per-language drafts, templates, and instant export from Monaco.</p>
             </div>
           </div>

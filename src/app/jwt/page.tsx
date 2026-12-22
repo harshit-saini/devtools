@@ -58,7 +58,7 @@ function formatClaimValue(key: string, value: unknown): string {
 function ClaimTable({ title, data }: { title: string; data: JwtObject | null }) {
   return (
     <section className={`${styles.claimBlock} panel`}>
-      <h3>{title}</h3>
+      <h2>{title}</h2>
       {data ? (
         <table className={styles.claimTable}>
           <tbody>
@@ -235,7 +235,7 @@ export default function JwtDecoderPage() {
               <KeyRound size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">JWT Decoder</h2>
+              <h1 className="toolTitle">JWT Decoder</h1>
               <p className="toolSubtitle">Decode JWT header and payload locally. No token data leaves your browser.</p>
             </div>
           </div>
@@ -286,7 +286,7 @@ export default function JwtDecoderPage() {
       </section>
 
       <section className={`${styles.validationBlock} panel`}>
-        <h3>Validation options</h3>
+        <h2>Validation options</h2>
         <div className={styles.validationGrid}>
           <label className={styles.toggle}>
             <input type="checkbox" checked={validateExp} onChange={(event) => setValidateExp(event.target.checked)} />

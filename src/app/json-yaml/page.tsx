@@ -4,21 +4,43 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRightLeft, Clipboard, Eraser, FileJson } from "lucide-react";
 import ToolFullscreenButton from "@/components/ToolFullscreenButton";
 import { useToolFullscreen } from "@/components/useToolFullscreen";
-import { toYaml } from "@/lib/yaml";
+import { jsonToYaml, yamlToJson } from "@/lib/yaml";
 import { useDebouncedLocalStorageState } from "@/lib/useLocalStorageState";
 import styles from "./tool.module.css";
 
-const SAMPLE_JSON = '{\n  "name": "theme",\n  "colors": ["#111827", "#60a5fa"]\n}';
-const INPUT_KEY = "devtools.jsonYaml.input";
+const DIRECTIONS = {
+  "json-to-yaml": {
+    from: "JSON",
+    to: "YAML",
+    key: "devtools.jsonYaml.input",
+    sample: '{\n  "name": "theme",\n  "colors": ["#111827", "#60a5fa"]\n}',
+    convert: jsonToYaml,
+  },
+  "yaml-to-json": {
+    from: "YAML",
+    to: "JSON",
+    key: "devtools.jsonYaml.yamlInput",
+    sample: 'name: theme\ncolors:\n  - "#111827"\n  - "#60a5fa"',
+    convert: yamlToJson,
+  },
+} as const;
+
+type Direction = keyof typeof DIRECTIONS;
 
 export default function Page() {
   const { containerRef, isFullscreen, fullscreenSupported, toggleFullscreen } = useToolFullscreen<HTMLDivElement>();
-  // Initial state intentionally matches what the server renders (the hardcoded sample, not
-  // localStorage) so hydration never mismatches. useDebouncedLocalStorageState restores the
-  // saved value once after mount (via its own render-phase resync rather than an effect) and
-  // debounces writes back to localStorage.
-  const [jsonInput, setJsonInput] = useDebouncedLocalStorageState(INPUT_KEY, SAMPLE_JSON, (raw) => raw, 400);
-  const [yamlOutput, setYamlOutput] = useState("");
+  const [direction, setDirection] = useState<Direction>("json-to-yaml");
+  const { from, to, sample, convert: convertText } = DIRECTIONS[direction];
+  // Initial state intentionally matches what the server renders (the sample, not localStorage) so
+  // hydration never mismatches; the saved value is restored once after mount.
+  const json = useDebouncedLocalStorageState<string>(
+    DIRECTIONS["json-to-yaml"].key, DIRECTIONS["json-to-yaml"].sample, (raw) => raw, 400,
+  );
+  const yaml = useDebouncedLocalStorageState<string>(
+    DIRECTIONS["yaml-to-json"].key, DIRECTIONS["yaml-to-json"].sample, (raw) => raw, 400,
+  );
+  const [input, setInput] = direction === "json-to-yaml" ? json : yaml;
+  const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -31,28 +53,37 @@ export default function Page() {
     return () => window.clearTimeout(timeoutId);
   }, [notice]);
 
-  const stats = useMemo(() => ({ input: jsonInput.length, output: yamlOutput.length }), [jsonInput.length, yamlOutput.length]);
+  const stats = useMemo(() => ({ input: input.length, output: output.length }), [input.length, output.length]);
 
   const convert = () => {
     try {
-      setYamlOutput(toYaml(JSON.parse(jsonInput)));
+      setOutput(convertText(input));
       setError("");
-      setNotice("Converted to YAML");
-    } catch {
-      setError("Invalid JSON input.");
+      setNotice(`Converted to ${to}`);
+    } catch (convertError) {
+      const detail = convertError instanceof Error ? convertError.message.split("\n")[0] : "";
+      setOutput("");
+      setNotice("");
+      setError(`Invalid ${from}. ${detail}`.trim());
     }
   };
 
+  const switchDirection = () => {
+    setDirection(direction === "json-to-yaml" ? "yaml-to-json" : "json-to-yaml");
+    setOutput("");
+    setError("");
+  };
+
   const loadSample = () => {
-    setJsonInput(SAMPLE_JSON);
-    setYamlOutput("");
+    setInput(sample);
+    setOutput("");
     setError("");
     setNotice("Sample loaded");
   };
 
   const clearAll = () => {
-    setJsonInput("");
-    setYamlOutput("");
+    setInput("");
+    setOutput("");
     setError("");
   };
 
@@ -76,13 +107,14 @@ export default function Page() {
         <div className="toolTitleRow">
           <span className="toolIconBadge"><FileJson size={20} /></span>
           <div>
-            <h2 className="toolTitle">JSON to YAML</h2>
-            <p className="toolSubtitle">Convert JSON into readable YAML locally in your browser.</p>
+            <h1 className="toolTitle">JSON / YAML Converter</h1>
+            <p className="toolSubtitle">Convert between JSON and YAML locally in your browser.</p>
           </div>
         </div>
         <div className={styles.actions}>
           <ToolFullscreenButton isFullscreen={isFullscreen} onToggle={toggleFullscreen} supported={fullscreenSupported} />
-          <button className="btn btnSecondary" onClick={convert}><ArrowRightLeft size={14} />Convert</button>
+          <button className="btn btnSecondary" onClick={convert}>Convert to {to}</button>
+          <button className="btn btnSecondary" onClick={switchDirection}><ArrowRightLeft size={14} />Switch to {to} → {from}</button>
           <button className="btn btnSecondary" onClick={loadSample}>Load sample</button>
           <button className="btn btnDanger" onClick={clearAll}><Eraser size={14} />Clear</button>
         </div>
@@ -101,24 +133,25 @@ export default function Page() {
       <section className={styles.grid}>
         <article className={`${styles.card} panel`}>
           <div className={styles.cardHead}>
-            <h3>JSON Input</h3>
-            <button className="btn btnSecondary" onClick={() => copyValue(jsonInput, "JSON input")}><Clipboard size={15} />Copy</button>
+            <h2>{from} Input</h2>
+            <button className="btn btnSecondary" onClick={() => copyValue(input, `${from} input`)}><Clipboard size={15} />Copy</button>
           </div>
           <textarea
             className={styles.textarea}
-            value={jsonInput}
-            onChange={(event) => setJsonInput(event.target.value)}
-            placeholder="Paste JSON here..."
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            placeholder={`Paste ${from} here...`}
+            aria-label={`${from} input`}
             spellCheck={false}
           />
         </article>
 
         <article className={`${styles.card} panel`}>
           <div className={styles.cardHead}>
-            <h3>YAML Output</h3>
-            <button className="btn btnSecondary" onClick={() => copyValue(yamlOutput, "YAML output")}><Clipboard size={15} />Copy</button>
+            <h2>{to} Output</h2>
+            <button className="btn btnSecondary" onClick={() => copyValue(output, `${to} output`)}><Clipboard size={15} />Copy</button>
           </div>
-          <textarea className={styles.textarea} value={yamlOutput} readOnly placeholder="Converted YAML appears here..." spellCheck={false} />
+          <textarea className={styles.textarea} value={output} readOnly placeholder={`Converted ${to} appears here...`} aria-label={`${to} output`} spellCheck={false} />
         </article>
       </section>
     </div>

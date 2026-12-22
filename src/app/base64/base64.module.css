@@ -1,21 +1,21 @@
-.container { display: grid; gap: 1rem; }
+.container { display: grid; gap: 1rem; align-content: start; }
 .actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.card { display: grid; gap: 0.75rem; }
+.card { display: grid; gap: 0.75rem; padding: 1rem; }
 .cardHead { display: flex; justify-content: space-between; align-items: center; }
 .textarea {
   width: 100%; min-height: 240px; border-radius: 12px; border: 1px solid var(--border-color);
-  background: rgba(20, 26, 33, 0.94); color: #e6f4f1; font-family: "IBM Plex Mono", Consolas, monospace;
+  background: rgba(20, 26, 33, 0.94); color: #e6f4f1; font-family: var(--font-mono);
   padding: 0.85rem; resize: vertical;
 }
 .errorChip {
   display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px;
-  border: 1px solid rgba(190, 18, 60, 0.24); background: rgba(190, 18, 60, 0.12); color: var(--danger);
+  border: 1px solid rgb(var(--danger-rgb) / 0.24); background: rgb(var(--danger-rgb) / 0.12); color: var(--danger);
   font-size: 0.8rem; font-weight: 700;
 }
 .notice {
   display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px;
-  border: 1px solid rgba(15, 118, 110, 0.2); background: rgba(15, 118, 110, 0.14); color: var(--accent-strong);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2); background: rgb(var(--accent-rgb) / 0.14); color: var(--accent-strong);
   font-size: 0.8rem; font-weight: 700;
 }
 .srOnly {

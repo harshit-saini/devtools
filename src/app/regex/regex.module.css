@@ -15,8 +15,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 118, 110, 0.2);
-  background: rgba(15, 118, 110, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
+  background: rgb(var(--accent-rgb) / 0.14);
   color: var(--accent-strong);
   font-size: 0.8rem;
   font-weight: 700;
@@ -28,8 +28,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(190, 18, 60, 0.24);
-  background: rgba(190, 18, 60, 0.12);
+  border: 1px solid rgb(var(--danger-rgb) / 0.24);
+  background: rgb(var(--danger-rgb) / 0.12);
   color: var(--danger);
   font-size: 0.8rem;
   font-weight: 700;
@@ -63,9 +63,9 @@
   min-height: 42px;
   padding: 0 12px;
   border-radius: 12px;
-  border: 1px solid rgba(20, 36, 50, 0.1);
-  background: rgba(255, 255, 255, 0.88);
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
+  background: rgb(var(--raise-rgb) / 0.88);
+  font-family: var(--font-mono);
   font-size: 0.88rem;
 }
 
@@ -82,8 +82,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(20, 36, 50, 0.14);
-  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgb(var(--ink-rgb) / 0.14);
+  background: rgb(var(--raise-rgb) / 0.72);
   color: var(--text-muted);
   font-size: 0.78rem;
 }
@@ -101,30 +101,30 @@
   padding: 10px;
 }
 
-.block h3 {
+.block h2 {
   font-size: 1rem;
 }
 
 .textarea {
   width: 100%;
   min-height: 170px;
-  border: 1px solid rgba(20, 36, 50, 0.1);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgb(var(--raise-rgb) / 0.88);
   padding: 12px;
   resize: vertical;
   font-size: 0.88rem;
   line-height: 1.45;
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 .replacementInput {
   min-height: 38px;
   padding: 0 12px;
   border-radius: 12px;
-  border: 1px solid rgba(20, 36, 50, 0.1);
-  background: rgba(255, 255, 255, 0.88);
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
+  background: rgb(var(--raise-rgb) / 0.88);
+  font-family: var(--font-mono);
   font-size: 0.84rem;
 }
 
@@ -132,7 +132,7 @@
   padding: 12px;
 }
 
-.matchBlock h3 {
+.matchBlock h2 {
   margin-bottom: 10px;
   font-size: 1rem;
 }
@@ -144,14 +144,14 @@
 }
 
 .matchItem {
-  border: 1px solid rgba(20, 36, 50, 0.12);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgb(var(--raise-rgb) / 0.8);
   padding: 10px;
 }
 
 .matchValue {
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.86rem;
   margin-bottom: 5px;
 }

@@ -17,7 +17,7 @@
   padding: 0 10px;
   border-radius: 11px;
   border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(var(--raise-rgb) / 0.9);
   font-size: 0.84rem;
   color: var(--text-muted);
 }
@@ -36,8 +36,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 118, 110, 0.2);
-  background: rgba(15, 118, 110, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
+  background: rgb(var(--accent-rgb) / 0.14);
   color: var(--accent-strong);
   font-size: 0.8rem;
   font-weight: 700;
@@ -49,8 +49,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(190, 18, 60, 0.24);
-  background: rgba(190, 18, 60, 0.12);
+  border: 1px solid rgb(var(--danger-rgb) / 0.24);
+  background: rgb(var(--danger-rgb) / 0.12);
   color: var(--danger);
   font-size: 0.8rem;
   font-weight: 700;
@@ -77,10 +77,10 @@
 .urlInput {
   min-height: 42px;
   padding: 0 12px;
-  border: 1px solid rgba(20, 36, 50, 0.1);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  background: rgb(var(--raise-rgb) / 0.88);
+  font-family: var(--font-mono);
   font-size: 0.9rem;
 }
 
@@ -99,8 +99,8 @@
   padding: 12px;
 }
 
-.previewCard h3,
-.detailsCard h3 {
+.previewCard h2,
+.detailsCard h2 {
   font-size: 1rem;
 }
 
@@ -110,9 +110,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px dashed rgba(20, 36, 50, 0.2);
+  border: 1px dashed rgb(var(--ink-rgb) / 0.2);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--raise-rgb) / 0.7);
   padding: 18px;
 }
 
@@ -120,7 +120,7 @@
   width: min(100%, 420px);
   height: auto;
   border-radius: 12px;
-  box-shadow: 0 12px 24px rgba(20, 36, 50, 0.12);
+  box-shadow: 0 12px 24px rgb(var(--shadow-rgb) / 0.12);
 }
 
 .detailsCard {
@@ -133,11 +133,11 @@
 .generatedUrl {
   padding: 10px;
   border-radius: 12px;
-  border: 1px solid rgba(20, 36, 50, 0.1);
-  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
+  background: rgb(var(--raise-rgb) / 0.88);
   color: var(--text-main);
   font-size: 0.85rem;
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-family: var(--font-mono);
   line-height: 1.45;
   word-break: break-all;
 }

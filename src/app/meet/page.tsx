@@ -219,7 +219,7 @@ export default function Meet() {
               <Video size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">Peer Video Chat</h2>
+              <h1 className="toolTitle">Peer Video Chat</h1>
               <p className="toolSubtitle">
                 Camera, microphone, screen sharing, and text chat between browsers over a direct
                 connection. No account, no room server holding your media.
@@ -353,7 +353,7 @@ export default function Meet() {
         <div className={styles.side}>
           <section className={`${styles.chat} panel`}>
             <header className={styles.chatHeader}>
-              <h3 className={styles.sectionTitle}>Chat</h3>
+              <h2 className={styles.sectionTitle}>Chat</h2>
               <span className="statusChip">{chat.length}</span>
             </header>
 

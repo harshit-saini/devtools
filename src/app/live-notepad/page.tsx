@@ -470,7 +470,7 @@ export default function LiveNotepad() {
               <NotebookPen size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">Live Notepad</h2>
+              <h1 className="toolTitle">Live Notepad</h1>
               <p className="toolSubtitle">
                 A shared note that several people edit at once, synced peer-to-peer. Everyone&apos;s
                 caret is visible, and concurrent edits merge instead of overwriting each other.
@@ -576,7 +576,7 @@ export default function LiveNotepad() {
           />
 
           <section className={`${styles.help} panel`}>
-            <h3 className={styles.helpTitle}>How the merge works</h3>
+            <h2 className={styles.helpTitle}>How the merge works</h2>
             <p className="helperText">
               Every character carries an identifier that orders it against every other, so two
               people typing in the same place both keep their text and every browser ends up with

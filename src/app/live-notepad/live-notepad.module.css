@@ -28,9 +28,9 @@
   height: 100%;
   min-height: 420px;
   padding: 14px;
-  border: 1px solid rgba(20, 36, 50, 0.1);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgb(var(--raise-rgb) / 0.88);
   resize: none;
   line-height: 1.58;
   font-size: 0.95rem;
@@ -38,7 +38,7 @@
 }
 
 .textarea:read-only {
-  background: rgba(238, 245, 244, 0.7);
+  background: var(--surface-muted);
   color: var(--text-muted);
 }
 
@@ -69,8 +69,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 118, 110, 0.24);
-  background: rgba(15, 118, 110, 0.12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
+  background: rgb(var(--accent-rgb) / 0.12);
   color: var(--accent-strong);
   font-size: 0.8rem;
   font-weight: 700;
@@ -82,8 +82,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 118, 110, 0.2);
-  background: rgba(15, 118, 110, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
+  background: rgb(var(--accent-rgb) / 0.14);
   color: var(--accent-strong);
   font-size: 0.8rem;
   font-weight: 700;

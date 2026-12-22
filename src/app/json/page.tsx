@@ -111,7 +111,7 @@ export default function JsonFormatterPage() {
               <Braces size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">JSON Formatter</h2>
+              <h1 className="toolTitle">JSON Formatter</h1>
               <p className="toolSubtitle">Validate, format, minify, and sort keys with clear parse feedback.</p>
             </div>
           </div>
@@ -172,7 +172,7 @@ export default function JsonFormatterPage() {
       <div className={styles.grid}>
         <section className={`${styles.block} panel`}>
           <div className={styles.blockHeader}>
-            <h3>Input</h3>
+            <h2>Input</h2>
             <button className="btn btnGhost" onClick={() => setInput(sampleJson)}>
               Load sample
             </button>
@@ -188,7 +188,7 @@ export default function JsonFormatterPage() {
 
         <section className={`${styles.block} panel`}>
           <div className={styles.blockHeader}>
-            <h3>Output</h3>
+            <h2>Output</h2>
             <button
               className="btn btnGhost"
               onClick={() => {

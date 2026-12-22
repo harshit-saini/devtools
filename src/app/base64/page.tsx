@@ -118,7 +118,7 @@ export default function Base64Tool() {
         <div className="toolTitleRow">
           <span className="toolIconBadge"><Binary size={22} /></span>
           <div>
-            <h2 className="toolTitle">Base64 Encoder/Decoder</h2>
+            <h1 className="toolTitle">Base64 Encoder/Decoder</h1>
             <p className="toolSubtitle">Encode and decode text locally in your browser.</p>
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function Base64Tool() {
       <section className={styles.grid}>
         <article className={`${styles.card} panel`}>
           <div className={styles.cardHead}>
-            <h3>Plain Text</h3>
+            <h2>Plain Text</h2>
             <button className="btn btnSecondary" onClick={() => copyValue(plainText, "Plain text")}><Clipboard size={15} />Copy</button>
           </div>
           <textarea className={styles.textarea} value={plainText} onChange={(event) => setPlainText(event.target.value)} placeholder="Type plain text..." spellCheck={false} />
@@ -153,7 +153,7 @@ export default function Base64Tool() {
 
         <article className={`${styles.card} panel`}>
           <div className={styles.cardHead}>
-            <h3>Base64</h3>
+            <h2>Base64</h2>
             <button className="btn btnSecondary" onClick={() => copyValue(base64Text, "Base64 text")}><Clipboard size={15} />Copy</button>
           </div>
           <textarea className={styles.textarea} value={base64Text} onChange={(event) => setBase64Text(event.target.value)} placeholder="Base64 output/input..." spellCheck={false} />

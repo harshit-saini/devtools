@@ -182,7 +182,7 @@ export default function Notepad() {
               <NotebookPen size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">Notepad</h2>
+              <h1 className="toolTitle">Notepad</h1>
               <p className="toolSubtitle">Quick notes with local auto-save, import, and export.</p>
             </div>
           </div>
