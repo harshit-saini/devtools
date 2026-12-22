@@ -180,7 +180,7 @@ export default function TimeConverterPage() {
             <Clock3 size={22} />
           </span>
           <div>
-            <h2 className="toolTitle">Time Converter</h2>
+            <h1 className="toolTitle">Time Converter</h1>
             <p className="toolSubtitle">Convert Unix timestamps and dates, with auto unit detection and relative time.</p>
           </div>
         </div>
@@ -213,7 +213,7 @@ export default function TimeConverterPage() {
 
       <div className={styles.grid}>
         <section className={`${styles.card} panel`}>
-          <h3 className={styles.sectionTitle}>Unix timestamp → Date</h3>
+          <h2 className={styles.sectionTitle}>Unix timestamp → Date</h2>
           <div className={styles.inputRow}>
             <input
               className={styles.textInput}
@@ -260,7 +260,7 @@ export default function TimeConverterPage() {
         </section>
 
         <section className={`${styles.card} panel`}>
-          <h3 className={styles.sectionTitle}>Date → Unix timestamp</h3>
+          <h2 className={styles.sectionTitle}>Date → Unix timestamp</h2>
           <div className={styles.inputRow}>
             <input
               className={styles.textInput}

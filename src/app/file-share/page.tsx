@@ -225,7 +225,7 @@ export default function FileShare() {
               <Share2 size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">Peer File Share</h2>
+              <h1 className="toolTitle">Peer File Share</h1>
               <p className="toolSubtitle">
                 Send files straight to another browser. The bytes never touch a server, transfers
                 are checksummed end to end, and nothing arrives without the recipient accepting it.
@@ -327,7 +327,7 @@ export default function FileShare() {
 
           <section className={`${styles.transfers} panel`}>
             <header className={styles.transfersHeader}>
-              <h3 className={styles.sectionTitle}>Transfers</h3>
+              <h2 className={styles.sectionTitle}>Transfers</h2>
               <span className="statusChip">{rows.length}</span>
             </header>
 
@@ -460,7 +460,7 @@ export default function FileShare() {
           />
 
           <section className={`${styles.help} panel`}>
-            <h3 className={styles.sectionTitle}>What is verified</h3>
+            <h2 className={styles.sectionTitle}>What is verified</h2>
             <p className="helperText">
               Before an offer goes out, the sender hashes the file chunk by chunk and hashes those
               hashes. The receiver repeats the calculation as chunks arrive, so a corrupted,

@@ -129,7 +129,7 @@ export default function RegexTesterPage() {
               <RegexIcon size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">Regex Tester</h2>
+              <h1 className="toolTitle">Regex Tester</h1>
               <p className="toolSubtitle">Test regex patterns live, inspect captures, and preview replacements.</p>
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function RegexTesterPage() {
 
       <div className={styles.grid}>
         <section className={`${styles.block} panel`}>
-          <h3>Test text</h3>
+          <h2>Test text</h2>
           <textarea
             className={styles.textarea}
             value={testText}
@@ -221,7 +221,7 @@ export default function RegexTesterPage() {
         </section>
 
         <section className={`${styles.block} panel`}>
-          <h3>Replacement</h3>
+          <h2>Replacement</h2>
           <label className={styles.srOnly} htmlFor="regex-replacement-input">
             Replacement template
           </label>
@@ -244,7 +244,7 @@ export default function RegexTesterPage() {
       </div>
 
       <section className={`${styles.matchBlock} panel`}>
-        <h3>Matches</h3>
+        <h2>Matches</h2>
         {matches.length === 0 ? (
           <p className={styles.emptyText}>No matches found.</p>
         ) : (

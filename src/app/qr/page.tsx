@@ -162,7 +162,7 @@ export default function QrCodeToolPage() {
               <QrCode size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">QR Code Generator</h2>
+              <h1 className="toolTitle">QR Code Generator</h1>
               <p className="toolSubtitle">
                 Generate PNG QR codes from URLs instantly. Everything runs locally in your browser.
               </p>
@@ -250,7 +250,7 @@ export default function QrCodeToolPage() {
 
       <div className={styles.grid}>
         <section className={`${styles.previewCard} panel`}>
-          <h3>QR Preview</h3>
+          <h2>QR Preview</h2>
           <div className={styles.previewStage}>
             {qrDataUrl ? (
               <Image
@@ -268,7 +268,7 @@ export default function QrCodeToolPage() {
         </section>
 
         <section className={`${styles.detailsCard} panel`}>
-          <h3>Encoded URL</h3>
+          <h2>Encoded URL</h2>
           {generatedUrl ? <p className={styles.generatedUrl}>{generatedUrl}</p> : <p className={styles.emptyText}>No URL generated yet.</p>}
           <p className={styles.tip}>Best used for share links, docs, localhost tunnels, and quick mobile testing.</p>
         </section>

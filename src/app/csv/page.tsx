@@ -3,15 +3,16 @@
 import { useRef, useState, type DragEvent } from "react";
 import Papa from "papaparse";
 import { AgGridReact } from "ag-grid-react";
-import { ClientSideRowModelModule, ModuleRegistry, type ColDef } from "ag-grid-community";
+import { AllCommunityModule, ModuleRegistry, type ColDef } from "ag-grid-community";
 import { Download, Search, Table2, Trash2, UploadCloud } from "lucide-react";
 import "ag-grid-community/styles/ag-grid.css";
 import "ag-grid-community/styles/ag-theme-quartz.css";
 import styles from "./csv.module.css";
 import ToolFullscreenButton from "@/components/ToolFullscreenButton";
+import { useTheme } from "@/lib/theme";
 import { useToolFullscreen } from "@/components/useToolFullscreen";
 
-ModuleRegistry.registerModules([ClientSideRowModelModule]);
+ModuleRegistry.registerModules([AllCommunityModule]);
 
 type CsvCell = string | number | boolean | null;
 type CsvRow = Record<string, CsvCell>;
@@ -21,6 +22,7 @@ function isUsefulRow(row: CsvRow): boolean {
 }
 
 export default function CsvViewer() {
+  const theme = useTheme();
   const { containerRef, isFullscreen, fullscreenSupported, toggleFullscreen } =
     useToolFullscreen<HTMLDivElement>();
   const [rowData, setRowData] = useState<CsvRow[]>([]);
@@ -142,7 +144,7 @@ export default function CsvViewer() {
               <Table2 size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">CSV Viewer</h2>
+              <h1 className="toolTitle">CSV Viewer</h1>
               <p className="toolSubtitle">Load CSV data into a sortable grid with filters and quick search.</p>
             </div>
           </div>
@@ -190,8 +192,9 @@ export default function CsvViewer() {
           </label>
 
           <section className={`${styles.gridCard} panel`}>
-            <div className={`${styles.gridTheme} ag-theme-quartz`}>
+            <div className={`${styles.gridTheme} ${theme === "dark" ? "ag-theme-quartz-dark" : "ag-theme-quartz"}`}>
               <AgGridReact<CsvRow>
+                theme="legacy"
                 rowData={rowData}
                 columnDefs={columnDefs}
                 quickFilterText={quickFilterText}
@@ -235,7 +238,7 @@ export default function CsvViewer() {
           />
 
           <UploadCloud size={44} className={styles.uploadIcon} />
-          <h3 className={styles.uploadTitle}>Drop a CSV file here</h3>
+          <h2 className={styles.uploadTitle}>Drop a CSV file here</h2>
           <p className={styles.uploadText}>or click to choose one from your device.</p>
           {parseError && <p className={styles.uploadError}>{parseError}</p>}
         </section>

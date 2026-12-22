@@ -188,7 +188,7 @@ export default function MarkdownToolPage() {
             <FileText size={22} />
           </span>
           <div>
-            <h2 className="toolTitle">Markdown Tool</h2>
+            <h1 className="toolTitle">Markdown Tool</h1>
             <p className="toolSubtitle">Write markdown, preview it instantly, or open existing .md files.</p>
           </div>
         </div>

@@ -9,10 +9,13 @@ import type {
   ExcalidrawImperativeAPI,
   ExcalidrawInitialDataState,
 } from "@excalidraw/excalidraw/types";
+import { useTheme } from "@/lib/theme";
 import styles from "./ExcalidrawWrapper.module.css";
 
 const Excalidraw = dynamic(
   async () => {
+    // Use the fonts copied by scripts/copy-excalidraw-fonts.mjs instead of the default CDN.
+    (window as Window & { EXCALIDRAW_ASSET_PATH?: string }).EXCALIDRAW_ASSET_PATH = "/excalidraw/";
     const mod = await import("@excalidraw/excalidraw");
     return mod.Excalidraw;
   },
@@ -132,6 +135,7 @@ function hasVisibleElements(elements: ExcalidrawInitialDataState["elements"] | u
 }
 
 export default function ExcalidrawWrapper() {
+  const theme = useTheme();
   // Excalidraw itself only ever renders client-side (dynamic import with ssr: false), so passing
   // localStorage-derived initialData to it isn't a hydration hazard. lastSavedAt/canRestore below
   // are different: they drive text and a disabled attribute in markup that IS server-rendered, so
@@ -425,7 +429,7 @@ export default function ExcalidrawWrapper() {
           onChange={(elements, appState, files) => {
             persistScene(elements as SceneElements, appState, files);
           }}
-          theme="light"
+          theme={theme}
         />
       </div>
     </div>

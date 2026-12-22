@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import "@excalidraw/excalidraw/index.css";
 import "./globals.css";
 import layoutStyles from "./layout.module.css";
 import Sidebar from "@/components/Sidebar";
+import { themeInitScript } from "@/lib/themeInitScript";
 import { siteDescription, siteName, siteRoutes, siteUrl, toAbsoluteUrl } from "@/lib/siteConfig";
+
+// Downloaded at build time and served from this origin, so visitors never contact Google.
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono" });
 
 const websiteTitle = `${siteName} | Browser-Based Developer Tools`;
 
@@ -98,8 +105,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // The inline script below sets data-theme before hydration, hence suppressHydrationWarning.
+    <html
+      lang="en"
+      className={`${manrope.variable} ${spaceGrotesk.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <a href="#main-content" className={layoutStyles.skipLink}>
           Skip to content

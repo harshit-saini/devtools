@@ -16,8 +16,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 118, 110, 0.2);
-  background: rgba(15, 118, 110, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
+  background: rgb(var(--accent-rgb) / 0.14);
   color: var(--accent-strong);
   font-size: 0.8rem;
   font-weight: 700;
@@ -45,10 +45,10 @@
   width: 100%;
   min-height: 260px;
   padding: 12px;
-  border: 1px solid rgba(20, 36, 50, 0.1);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  background: rgb(var(--raise-rgb) / 0.88);
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.5;
   resize: vertical;
@@ -75,9 +75,9 @@
   gap: 8px;
   padding: 6px 10px;
   border-radius: 10px;
-  background: rgba(15, 118, 110, 0.1);
+  background: rgb(var(--accent-rgb) / 0.1);
   color: var(--accent-strong);
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.84rem;
   font-weight: 700;
 }
@@ -88,19 +88,19 @@
   gap: 8px;
   padding: 6px 10px;
   border-radius: 10px;
-  background: rgba(190, 18, 60, 0.1);
+  background: rgb(var(--danger-rgb) / 0.1);
   color: var(--danger);
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.82rem;
 }
 
 .fieldInput {
   min-height: 36px;
   padding: 0 10px;
-  border: 1px solid rgba(20, 36, 50, 0.1);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.88);
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  background: rgb(var(--raise-rgb) / 0.88);
+  font-family: var(--font-mono);
   font-size: 0.84rem;
   min-width: 0;
 }
@@ -125,14 +125,14 @@
   height: 32px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgb(var(--raise-rgb) / 0.85);
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .iconButton:hover {
   color: var(--accent-strong);
-  border-color: rgba(15, 118, 110, 0.3);
+  border-color: rgb(var(--accent-rgb) / 0.3);
 }
 
 .emptyText {
@@ -156,7 +156,7 @@
 }
 
 .securityPresent {
-  background: rgba(21, 128, 61, 0.1);
+  background: rgb(var(--ok-rgb) / 0.1);
   color: var(--success);
 }
 

@@ -469,7 +469,7 @@ export default function DiffTool() {
               <FileDiff size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">Diff Tool</h2>
+              <h1 className="toolTitle">Diff Tool</h1>
               <p className="toolSubtitle">Compare versions quickly with Monaco diff and inline controls.</p>
             </div>
           </div>

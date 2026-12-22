@@ -185,7 +185,7 @@ export default function UuidGeneratorPage() {
             <Fingerprint size={22} />
           </span>
           <div>
-            <h2 className="toolTitle">UUID Generator</h2>
+            <h1 className="toolTitle">UUID Generator</h1>
             <p className="toolSubtitle">Generate v4 or v7 UUIDs in bulk, locally, with custom formatting.</p>
           </div>
         </div>

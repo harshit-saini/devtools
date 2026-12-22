@@ -359,7 +359,7 @@ export default function ColorToolsPage() {
             <Palette size={22} />
           </span>
           <div>
-            <h2 className="toolTitle">Color Theme Picker</h2>
+            <h1 className="toolTitle">Color Theme Picker</h1>
             <p className="toolSubtitle">
               Pick brand colors, preview them live, check contrast, and export CSS variables.
             </p>
@@ -469,7 +469,7 @@ export default function ColorToolsPage() {
       </section>
 
       <section className={`${styles.shadesCard} panel`}>
-        <h3 className={styles.sectionTitle}>Generated shades</h3>
+        <h2 className={styles.sectionTitle}>Generated shades</h2>
         {(["primary", "accent"] as const).map((role) => (
           <div key={role} className={styles.shadeGroup}>
             <span className={styles.shadeGroupLabel}>{role === "primary" ? "Primary" : "Accent"}</span>
@@ -493,7 +493,7 @@ export default function ColorToolsPage() {
       <div className={styles.previewGrid}>
         <section className={`${styles.previewCard} panel`}>
           <div className={styles.previewSurface} style={{ background: theme.background, color: theme.text }}>
-            <h3 className={styles.previewHeading}>Live preview</h3>
+            <h2 className={styles.previewHeading}>Live preview</h2>
             <p className={styles.previewBody}>
               This card uses your chosen background and text colors so you can see how the theme reads before
               exporting it.
@@ -519,7 +519,7 @@ export default function ColorToolsPage() {
         </section>
 
         <section className={`${styles.contrastCard} panel`}>
-          <h3 className={styles.sectionTitle}>Contrast checker</h3>
+          <h2 className={styles.sectionTitle}>Contrast checker</h2>
           {CONTRAST_PAIRS.map((pair) => {
             const ratio = contrastRatio(theme[pair.foreground], theme[pair.background]);
             const passesAA = ratio >= 4.5;
@@ -555,7 +555,7 @@ export default function ColorToolsPage() {
       </div>
 
       <section className={`${styles.cssCard} panel`}>
-        <h3 className={styles.sectionTitle}>Exported CSS variables</h3>
+        <h2 className={styles.sectionTitle}>Exported CSS variables</h2>
         <textarea className={styles.cssOutput} value={css} readOnly spellCheck={false} />
       </section>
     </div>

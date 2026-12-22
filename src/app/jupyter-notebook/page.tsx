@@ -1,13 +1,17 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Notebook, Play, Plus, RotateCcw, Square, Trash2 } from "lucide-react";
-import styles from "./jupiter-notebook.module.css";
+import styles from "./jupyter-notebook.module.css";
 import ToolFullscreenButton from "@/components/ToolFullscreenButton";
 import { useToolFullscreen } from "@/components/useToolFullscreen";
+import { parseSavedCells } from "@/lib/notebookStorage";
+import { useStoredSnapshot } from "@/lib/useLocalStorageState";
 
 type Cell = { id: number; code: string; output: string; error: string; isRunning: boolean };
 const DEFAULT_CODE = `const values = [3, 7, 11];\nvalues.map((n) => n * 2);`;
+const CELLS_KEY = "devtools.notebook.cells";
+const DEFAULT_CELLS = [DEFAULT_CODE];
 const EXECUTION_TIMEOUT_MS = 5000;
 
 // Cells run inside a fresh Worker per execution instead of `new Function(...)`, for two reasons:
@@ -20,41 +24,8 @@ const EXECUTION_TIMEOUT_MS = 5000;
 //    recover short of closing it. A Worker can be terminated from the outside (a hard timeout,
 //    or the user clicking Stop), which is the only way to interrupt a synchronous infinite loop -
 //    there's no cooperative preemption for that in JS.
-const WORKER_SOURCE = `
-self.onmessage = (event) => {
-  const code = event.data.code;
-  const logs = [];
-  console.log = (...args) => {
-    logs.push(args.map((arg) => (typeof arg === "string" ? arg : JSON.stringify(arg))).join(" "));
-  };
-
-  try {
-    const result = (0, eval)(code);
-    const resultText = typeof result === "undefined" ? "undefined" : JSON.stringify(result, null, 2);
-    self.postMessage({ ok: true, output: [...logs, "Result: " + resultText].join("\\n") });
-  } catch (error) {
-    self.postMessage({
-      ok: false,
-      output: logs.join("\\n"),
-      error: error instanceof Error ? error.message : "Unknown runtime error",
-    });
-  }
-};
-`;
-
-let cachedWorkerUrl: string | null = null;
-
-function getWorkerUrl(): string {
-  if (!cachedWorkerUrl) {
-    const blob = new Blob([WORKER_SOURCE], { type: "application/javascript" });
-    cachedWorkerUrl = URL.createObjectURL(blob);
-  }
-
-  return cachedWorkerUrl;
-}
-
 function runCellInWorker(code: string, onSettled: (result: { output: string; error: string }) => void): () => void {
-  const worker = new Worker(getWorkerUrl());
+  const worker = new Worker("/notebook-worker.js");
   let settled = false;
 
   const finish = (result: { output: string; error: string }) => {
@@ -89,10 +60,28 @@ function runCellInWorker(code: string, onSettled: (result: { output: string; err
   return () => finish({ output: "", error: "Stopped by user." });
 }
 
-export default function JupiterNotebook() {
+function createCell(id: number, code: string): Cell {
+  return { id, code, output: "", error: "", isRunning: false };
+}
+
+export default function JupyterNotebook() {
   const { containerRef, isFullscreen, fullscreenSupported, toggleFullscreen } = useToolFullscreen<HTMLDivElement>();
-  const nextIdRef = useRef(2);
-  const [cells, setCells] = useState<Cell[]>([{ id: 1, code: DEFAULT_CODE, output: "", error: "", isRunning: false }]);
+  // Only the code is saved. Output belongs to a run, so it starts empty after a reload.
+  const restoredCodes = useStoredSnapshot(CELLS_KEY, DEFAULT_CELLS, (raw) => parseSavedCells(raw) ?? DEFAULT_CELLS);
+  const [seededCodes, setSeededCodes] = useState(restoredCodes);
+  const [cells, setCells] = useState<Cell[]>(() => restoredCodes.map((code, index) => createCell(index + 1, code)));
+
+  if (restoredCodes !== seededCodes) {
+    setSeededCodes(restoredCodes);
+    setCells(restoredCodes.map((code, index) => createCell(index + 1, code)));
+  }
+
+  const serializedCodes = JSON.stringify(cells.map((cell) => cell.code));
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => window.localStorage.setItem(CELLS_KEY, serializedCodes), 400);
+    return () => window.clearTimeout(timeoutId);
+  }, [serializedCodes]);
+
   const stopHandlersRef = useRef(new Map<number, () => void>());
 
   const stats = useMemo(() => {
@@ -126,7 +115,7 @@ export default function JupiterNotebook() {
   };
 
   const addCell = () =>
-    setCells((current) => [...current, { id: nextIdRef.current++, code: "", output: "", error: "", isRunning: false }]);
+    setCells((current) => [...current, createCell(Math.max(...current.map((cell) => cell.id)) + 1, "")]);
 
   const removeCell = (id: number) => {
     if (cells.length === 1) {
@@ -147,8 +136,7 @@ export default function JupiterNotebook() {
     }
 
     stopHandlersRef.current.clear();
-    nextIdRef.current = 2;
-    setCells([{ id: 1, code: "", output: "", error: "", isRunning: false }]);
+    setCells([createCell(1, "")]);
   };
 
   return (
@@ -157,7 +145,7 @@ export default function JupiterNotebook() {
         <div className="toolTitleRow">
           <span className="toolIconBadge"><Notebook size={22} /></span>
           <div>
-            <h2 className="toolTitle">Jupiter Notebook</h2>
+            <h1 className="toolTitle">Jupyter Notebook</h1>
             <p className="toolSubtitle">
               Local notebook-style JavaScript cells. Runs fully in-browser with no server, each cell in its own
               Worker with a {EXECUTION_TIMEOUT_MS / 1000}s timeout.
@@ -174,7 +162,7 @@ export default function JupiterNotebook() {
       <div className="toolMetaRow">
         <span className="statusChip">Cells: {stats.count}</span>
         <span className="statusChip">Code lines: {stats.totalLines}</span>
-        <span className="statusChip">No backend required</span>
+        <span className="statusChip">Saved in this browser</span>
       </div>
 
       <section className={styles.cellList}>

@@ -191,7 +191,7 @@ export default function HttpHeadersPage() {
             <Network size={22} />
           </span>
           <div>
-            <h2 className="toolTitle">HTTP Header Inspector</h2>
+            <h1 className="toolTitle">HTTP Header Inspector</h1>
             <p className="toolSubtitle">
               Parse, edit, and rebuild HTTP headers, with duplicate detection and a security-header checklist.
             </p>
@@ -229,7 +229,7 @@ export default function HttpHeadersPage() {
 
       <div className={styles.grid}>
         <section className={`${styles.card} panel`}>
-          <h3 className={styles.sectionTitle}>Raw headers</h3>
+          <h2 className={styles.sectionTitle}>Raw headers</h2>
           <textarea
             className={styles.textarea}
             value={raw}
@@ -249,7 +249,7 @@ export default function HttpHeadersPage() {
         </section>
 
         <section className={`${styles.card} panel`}>
-          <h3 className={styles.sectionTitle}>Parsed headers</h3>
+          <h2 className={styles.sectionTitle}>Parsed headers</h2>
           {statusLine && <div className={styles.statusRow}>{statusLine}</div>}
           <div className={styles.rowsList}>
             {headers.length === 0 && <p className={styles.emptyText}>No headers parsed yet.</p>}
@@ -298,7 +298,7 @@ export default function HttpHeadersPage() {
       </div>
 
       <section className={`${styles.card} panel`}>
-        <h3 className={styles.sectionTitle}>Security header checklist</h3>
+        <h2 className={styles.sectionTitle}>Security header checklist</h2>
         <div className={styles.securityList}>
           {SECURITY_HEADERS.map((entry) => {
             const present = presentSecurityHeaders.has(entry.name);
@@ -317,7 +317,7 @@ export default function HttpHeadersPage() {
       </section>
 
       <section className={`${styles.card} panel`}>
-        <h3 className={styles.sectionTitle}>Export</h3>
+        <h2 className={styles.sectionTitle}>Export</h2>
         <div className={styles.exportRow}>
           <button className="btn btnSecondary" onClick={() => copyValue(toFetchHeadersSnippet(headers), "fetch() headers")}>
             <Clipboard size={15} />

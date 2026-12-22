@@ -36,7 +36,7 @@ export default function PeerList({
   return (
     <section className={`${styles.panel} panel`}>
       <header className={styles.header}>
-        <h3 className={styles.title}>In this room</h3>
+        <h2 className={styles.title}>In this room</h2>
         <span className="statusChip">{peers.length + (selfId ? 1 : 0)}</span>
       </header>
 

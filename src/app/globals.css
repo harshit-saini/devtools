@@ -1,9 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
-
 :root {
+  color-scheme: light;
+
+  /* Channels for translucent colors: rgb(var(--ink-rgb) / 0.12). "ink" draws borders over the
+     page; "raise" is the color of raised surfaces such as cards and inputs. */
+  --ink-rgb: 20 36 50;
+  --raise-rgb: 255 255 255;
+  --accent-rgb: 15 118 110;
+  --danger-rgb: 190 18 60;
+  --warn-rgb: 234 88 12;
+  --ok-rgb: 21 128 61;
+  --shadow-rgb: 12 24 36;
+  --surface-solid: #fff;
+
+  --font-body: var(--font-manrope), "Segoe UI", sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-manrope), sans-serif;
+  --font-mono: var(--font-plex-mono), Consolas, monospace;
+
   --bg-canvas: #f4f8f8;
-  --surface-strong: rgba(255, 255, 255, 0.92);
-  --surface: rgba(255, 255, 255, 0.75);
+  --surface-strong: rgb(var(--raise-rgb) / 0.92);
+  --surface: rgb(var(--raise-rgb) / 0.75);
   --surface-muted: #eef5f4;
 
   --text-main: #142432;
@@ -11,19 +26,46 @@
 
   --accent: #0f766e;
   --accent-strong: #115e59;
-  --accent-soft: rgba(15, 118, 110, 0.12);
+  --accent-soft: rgb(var(--accent-rgb) / 0.12);
   --accent-alt: #ea580c;
 
   --success: #15803d;
   --warning: #b45309;
   --danger: #be123c;
 
-  --border-color: rgba(20, 36, 50, 0.14);
-  --shadow-soft: 0 18px 40px rgba(12, 24, 36, 0.08);
+  --border-color: rgb(var(--ink-rgb) / 0.14);
+  --shadow-soft: 0 18px 40px rgb(var(--shadow-rgb) / 0.08);
 
   --sidebar-width: 300px;
   --radius-lg: 20px;
   --radius-md: 14px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink-rgb: 190 214 226;
+  --raise-rgb: 26 40 52;
+  --accent-rgb: 45 190 175;
+  --danger-rgb: 244 80 115;
+  --warn-rgb: 251 146 60;
+  --ok-rgb: 74 200 120;
+  --shadow-rgb: 0 0 0;
+  --surface-solid: #1a2834;
+
+  --bg-canvas: #0e1820;
+  --surface-muted: #15232d;
+
+  --text-main: #e6eff3;
+  --text-muted: #a2b5c1;
+
+  --accent: #4fd1c0;
+  --accent-strong: #7be0d2;
+  --accent-alt: #fb923c;
+
+  --success: #5fd38a;
+  --warning: #f5b454;
+  --danger: #ff8ba3;
 }
 
 * {
@@ -38,7 +80,7 @@ body {
   min-height: 100%;
   color: var(--text-main);
   background: var(--bg-canvas);
-  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-family: var(--font-body);
 }
 
 body {
@@ -53,8 +95,8 @@ body::before {
   pointer-events: none;
   opacity: 0.35;
   background-image:
-    linear-gradient(rgba(15, 118, 110, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 118, 110, 0.08) 1px, transparent 1px);
+    linear-gradient(rgb(var(--accent-rgb) / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.08) 1px, transparent 1px);
   background-size: 34px 34px;
   mask-image: radial-gradient(circle at center, black 38%, transparent 90%);
 }
@@ -65,8 +107,13 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Space Grotesk", "Manrope", sans-serif;
+  font-family: var(--font-heading);
   letter-spacing: -0.02em;
+}
+
+/* Section headings inside a tool. :where() keeps this weaker than any module class. */
+:where(.pageShell) h2 {
+  font-size: 1.17em;
 }
 
 a {
@@ -93,7 +140,7 @@ input,
 select {
   border-radius: 12px;
   border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(var(--raise-rgb) / 0.9);
   color: var(--text-main);
   outline: none;
 }
@@ -101,8 +148,8 @@ select {
 textarea:focus,
 input:focus,
 select:focus {
-  border-color: rgba(15, 118, 110, 0.48);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  border-color: rgb(var(--accent-rgb) / 0.48);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.14);
 }
 
 .btn {
@@ -131,13 +178,13 @@ select:focus {
 
 .btnPrimary {
   color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  box-shadow: 0 8px 18px rgb(var(--accent-rgb) / 0.25);
 }
 
 .btnSecondary {
   color: var(--text-main);
-  background: #fff;
+  background: var(--surface-solid);
   border-color: var(--border-color);
 }
 
@@ -148,8 +195,8 @@ select:focus {
 
 .btnGhost {
   color: var(--text-main);
-  background: rgba(255, 255, 255, 0.55);
-  border-color: rgba(20, 36, 50, 0.1);
+  background: rgb(var(--raise-rgb) / 0.55);
+  border-color: rgb(var(--ink-rgb) / 0.1);
 }
 
 .pageShell {
@@ -223,8 +270,8 @@ select:focus {
   border-radius: 999px;
   font-size: 0.8rem;
   color: var(--text-muted);
-  border: 1px solid rgba(20, 36, 50, 0.12);
-  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
+  background: rgb(var(--raise-rgb) / 0.72);
 }
 
 .panel {
@@ -236,9 +283,9 @@ select:focus {
 }
 
 .panelInset {
-  border: 1px solid rgba(20, 36, 50, 0.08);
+  border: 1px solid rgb(var(--ink-rgb) / 0.08);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.88);
+  background: rgb(var(--raise-rgb) / 0.88);
 }
 
 .toolbarRow {
@@ -259,7 +306,7 @@ select:focus {
   padding: 14px;
   resize: vertical;
   line-height: 1.5;
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
 }
 
@@ -277,9 +324,9 @@ select:focus {
   margin-left: 4px;
   padding: 0 6px;
   border-radius: 6px;
-  border: 1px solid rgba(20, 36, 50, 0.2);
-  background: rgba(255, 255, 255, 0.85);
-  font-family: "IBM Plex Mono", monospace;
+  border: 1px solid rgb(var(--ink-rgb) / 0.2);
+  background: rgb(var(--raise-rgb) / 0.85);
+  font-family: var(--font-mono);
   font-size: 0.7rem;
 }
 
@@ -310,11 +357,11 @@ select:focus {
 
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(20, 36, 50, 0.2);
+  background: rgb(var(--ink-rgb) / 0.2);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(20, 36, 50, 0.35);
+  background: rgb(var(--ink-rgb) / 0.35);
 }
 
 @media (max-width: 960px) {
@@ -324,5 +371,17 @@ select:focus {
 
   .statusChip {
     font-size: 0.76rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

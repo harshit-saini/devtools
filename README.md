@@ -1,24 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevTool Deck
 
-## Getting Started
+Free developer tools that run in the browser: JSON and YAML conversion, regex testing, JWT decoding,
+diffing, CSV viewing, a code editor, a whiteboard, and more. Everything you type stays in your
+browser, except in the peer-to-peer tools, which send it directly to the people in your room.
 
-First, run the development server:
+Built with Next.js (App Router), React, and TypeScript. Every page is static.
+
+## Getting started
+
+Requires Node.js 22.12 or later.
 
 ```bash
+npm ci --ignore-scripts
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000). No dependency needs its install script, so
+`--ignore-scripts` is a safe default.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Unit tests (Vitest) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+CI runs lint, typecheck, tests, and build on every pull request. It first rejects source lines over
+1,000 characters, because this repository was once infected with code hidden on very long lines.
+
+## Adding a tool
+
+1. Add an entry to `src/lib/tools.ts`. The dashboard, sidebar, and sitemap all read from it.
+2. Add its icon to `src/components/toolIcons.ts`. TypeScript reports an error until you do.
+3. Create `src/app/<path>/page.tsx`, plus a `layout.tsx` for its metadata.
+
+For colors, use the variables in `src/app/globals.css` so the tool works in light and dark themes.
+
+## Security headers
+
+`next.config.ts` sets a Content Security Policy that limits network requests to this origin and the
+signaling server. A tool that calls another host needs that host added to `connect-src`. Notebook
+cells run in `public/notebook-worker.js`, which has its own policy because they need `eval`.
 
 ## Peer-to-peer tools
 
@@ -74,17 +97,9 @@ its negotiation, the in-band message protocol and its validators, a Logoot seque
 notepad, and the file-transfer chunking and integrity checks. The pure logic there is unit tested
 under `src/lib/webrtc/*.test.ts`.
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app deploys to Vercel. Set `NEXT_PUBLIC_SITE_URL` to the public URL and
+`NEXT_PUBLIC_PEER_SERVER_URL` to a `wss://` signaling server; see `.env.example`. Both are read at
+build time, so rebuild after changing them. The build downloads fonts from Google and serves them
+from this origin.

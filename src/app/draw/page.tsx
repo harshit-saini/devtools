@@ -22,7 +22,7 @@ export default function DrawTool() {
               <PencilRuler size={22} />
             </span>
             <div>
-              <h2 className="toolTitle">Drawing Pad</h2>
+              <h1 className="toolTitle">Drawing Pad</h1>
               <p className="toolSubtitle">Sketch flows, architecture, and ideas with Excalidraw and local autosave.</p>
             </div>
           </div>

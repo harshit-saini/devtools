@@ -9,7 +9,7 @@
   gap: 14px;
   padding: 14px;
   border-right: 1px solid var(--border-color);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.76));
+  background: linear-gradient(180deg, rgb(var(--raise-rgb) / 0.88), rgb(var(--raise-rgb) / 0.76));
   backdrop-filter: blur(12px);
   transition: width 0.2s ease;
   z-index: 8;
@@ -26,8 +26,8 @@
   min-height: 62px;
   padding: 10px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(20, 36, 50, 0.12);
+  background: rgb(var(--raise-rgb) / 0.72);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
 }
 
 .logoBadge {
@@ -37,7 +37,7 @@
   width: 36px;
   height: 36px;
   border-radius: 11px;
-  background: linear-gradient(135deg, rgba(15, 118, 110, 0.2), rgba(37, 99, 235, 0.16));
+  background: linear-gradient(135deg, rgb(var(--accent-rgb) / 0.2), rgba(37, 99, 235, 0.16));
   color: var(--accent);
 }
 
@@ -58,8 +58,8 @@
   min-height: 40px;
   padding: 0 10px;
   border-radius: 12px;
-  border: 1px solid rgba(20, 36, 50, 0.13);
-  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgb(var(--ink-rgb) / 0.13);
+  background: rgb(var(--raise-rgb) / 0.85);
 }
 
 .searchIcon {
@@ -113,15 +113,15 @@
 }
 
 .navItem:hover {
-  background: rgba(15, 118, 110, 0.12);
+  background: rgb(var(--accent-rgb) / 0.12);
   color: var(--text-main);
   transform: translateX(2px);
 }
 
 .active {
   color: var(--accent-strong);
-  background: rgba(15, 118, 110, 0.17);
-  border: 1px solid rgba(15, 118, 110, 0.2);
+  background: rgb(var(--accent-rgb) / 0.17);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
 }
 
 .navIcon {
@@ -139,16 +139,34 @@
   border-radius: 10px;
   color: var(--text-muted);
   font-size: 0.82rem;
-  border: 1px dashed rgba(20, 36, 50, 0.2);
+  border: 1px dashed rgb(var(--ink-rgb) / 0.2);
 }
 
 .footer {
   padding: 8px 10px;
   border-radius: 12px;
-  border: 1px solid rgba(20, 36, 50, 0.12);
-  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
+  background: rgb(var(--raise-rgb) / 0.75);
   color: var(--text-muted);
   font-size: 0.74rem;
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
+  background: rgb(var(--raise-rgb) / 0.75);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.themeToggle:hover {
+  color: var(--accent);
 }
 
 .collapseToggle {
@@ -161,14 +179,14 @@
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  border: 1px solid rgba(20, 36, 50, 0.18);
-  background: #fff;
+  border: 1px solid rgb(var(--ink-rgb) / 0.18);
+  background: var(--surface-solid);
   color: var(--text-muted);
 }
 
 .collapseToggle:hover {
   color: var(--accent);
-  border-color: rgba(15, 118, 110, 0.45);
+  border-color: rgb(var(--accent-rgb) / 0.45);
 }
 
 .collapsed .brandRow {
@@ -184,7 +202,7 @@
 @media (max-width: 960px) {
   .sidebar,
   .collapsed {
-    position: static;
+    position: relative;
     width: 100%;
     height: auto;
     border-right: none;
@@ -201,6 +219,34 @@
 
   .brandRow {
     min-height: 48px;
+  }
+
+  .collapsed .brandRow {
+    justify-content: flex-start;
+    padding: 10px;
+  }
+
+  /* Both buttons sit inside the brand row here; hanging off the edge made the page scroll sideways. */
+  .themeToggle,
+  .collapseToggle {
+    position: absolute;
+    top: 24px;
+    width: 40px;
+    height: 40px;
+    min-height: 0;
+    border-radius: 12px;
+  }
+
+  .themeToggle {
+    right: 66px;
+  }
+
+  .collapseToggle {
+    right: 20px;
+  }
+
+  .themeLabel {
+    display: none;
   }
 
   .nav {

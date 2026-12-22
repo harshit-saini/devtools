@@ -66,10 +66,10 @@
 .roomCode code {
   padding: 6px 10px;
   border-radius: 10px;
-  border: 1px solid rgba(15, 118, 110, 0.24);
+  border: 1px solid rgb(var(--accent-rgb) / 0.24);
   background: var(--accent-soft);
   color: var(--accent-strong);
-  font-family: "IBM Plex Mono", Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -81,8 +81,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(15, 118, 110, 0.2);
-  background: rgba(15, 118, 110, 0.14);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
+  background: rgb(var(--accent-rgb) / 0.14);
   color: var(--accent-strong);
   font-size: 0.8rem;
   font-weight: 700;
@@ -94,8 +94,8 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid rgba(190, 18, 60, 0.24);
-  background: rgba(190, 18, 60, 0.12);
+  border: 1px solid rgb(var(--danger-rgb) / 0.24);
+  background: rgb(var(--danger-rgb) / 0.12);
   color: var(--danger);
   font-size: 0.8rem;
   font-weight: 700;

@@ -12,7 +12,7 @@
   z-index: 10;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--accent-strong, #0f766e);
+  background: #115e59;
   color: #fff;
   font-weight: 700;
   text-decoration: none;
@@ -36,7 +36,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 25%);
+  background: linear-gradient(180deg, rgb(var(--raise-rgb) / 0.38) 0%, rgb(var(--raise-rgb) / 0) 25%);
   pointer-events: none;
 }
 

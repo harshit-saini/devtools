@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # This repository was once infected with code pushed off-screen on very long lines, in files
+      # that dev, build and lint execute. Check for that before running anything from the repo.
+      - name: Reject suspiciously long source lines
+        run: |
+          files=$(git ls-files '*.js' '*.mjs' '*.cjs' '*.ts' '*.tsx' package.json)
+          awk 'length($0) > 1000 { print FILENAME ":" FNR ": " length($0) " characters"; bad = 1 } END { exit bad }' $files
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
