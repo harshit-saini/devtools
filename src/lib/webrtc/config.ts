@@ -26,9 +26,14 @@ function splitList(value: string | undefined): string[] {
 /**
  * WebSocket URL of the signaling server (the companion `peer-server` project). Defaults to a local
  * server so the tools work out of the box in development.
+ *
+ * An http(s) URL is converted to ws(s). Browsers accept either in `new WebSocket()`, but the
+ * Content Security Policy in next.config.ts is built from this value, and an https: source there
+ * does not permit a wss: connection.
  */
 export function signalingUrl(): string {
-  return process.env.NEXT_PUBLIC_PEER_SERVER_URL?.trim() || DEFAULT_SIGNALING_URL;
+  const url = process.env.NEXT_PUBLIC_PEER_SERVER_URL?.trim() || DEFAULT_SIGNALING_URL;
+  return url.replace(/^http(?=s?:)/i, "ws");
 }
 
 /**
